@@ -1,0 +1,5 @@
+.env
+*.env.local
+pack-*.txt
+.pack.tmp.*
+.cache/
