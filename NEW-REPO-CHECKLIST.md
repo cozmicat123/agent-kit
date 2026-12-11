@@ -14,6 +14,6 @@ When the owner describes a new project and asks to initialize it from the templa
 4. **Install `pack.sh` & repo hygiene:**
    - Write `pack.sh`, `chmod +x pack.sh`, and create `.gitignore` ignoring `.env`, `*.env.local`, `pack-*.txt`, `.pack.tmp.*`, `.cache/`, `reports/` (unless intentionally tracked), and large binaries/models.
    - Do **not** create `HANDOFF.md` yet—generate it from the template only during the final polish phase once behavior, releases, and breakage tables are proven.
-5. **Emit ONE Termux bootstrap command:**
-   - Create the workspace, initialize git (`main` + `dev` branch), write `AGENTS.md`, `STATE.md`, `pack.sh`, and `.gitignore`, run `./pack.sh`, and verify the pack SHA256.
-   - Keep zero triple-backticks inside the command block.
+5. **Emit ONE fail-safe Termux bootstrap command:**
+   - Use the fail-safe `EXIT`/`INT`/`TERM` trap logging to `.cache/init-repo.txt` + `/sdcard/Download/init-repo.txt` so zero echoed code bloats chat.
+   - Create the workspace, initialize git (`main` + `dev` branch), write `AGENTS.md`, `STATE.md`, `pack.sh`, and `.gitignore`, run `bash -n pack.sh`, verify file line counts + SHA256s, run `./pack.sh`, and keep zero triple-backticks inside the command block.

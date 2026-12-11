@@ -1,5 +1,7 @@
 .env
 *.env.local
 pack-*.txt
+agent-kit-starter.txt
 .pack.tmp.*
+.starter.tmp.*
 .cache/
