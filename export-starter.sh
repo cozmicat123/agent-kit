@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 OUT_NAME="agent-kit-starter.txt"
 OUT_LOCAL="${ROOT}/${OUT_NAME}"
 DL_DIR="${HOME}/storage/downloads"
-FILES=(NEW-REPO-CHECKLIST.md AGENTS.md STATE.md pack.sh HANDOFF.md)
+FILES=(NEW-REPO-CHECKLIST.md AGENTS.md STATE.md pack.sh run.sh HANDOFF.md)
 
 for f in "${FILES[@]}"; do
   if [ ! -f "${ROOT}/${f}" ]; then
