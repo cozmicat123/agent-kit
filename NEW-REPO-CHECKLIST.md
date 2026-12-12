@@ -9,7 +9,7 @@ When the owner describes a new project and asks to initialize it from the templa
    - Fill in `Goal`, `Hard Constraints`, `Project Target`, `Repo & Branch`, and concrete `Phases` (always starting with Phase 0 Deep Research Gate).
    - Delete any `[ADD-ON]` block that does not apply so `AGENTS.md` stays lean (~60–80 lines).
 3. **Customize `STATE.md`:**
-   - Fill in `Setup, Targets & Pins` and set `Next:` to the exact first Phase 0 research/probe step.
+   - Fill in `Setup, Targets & Pins`, `Active Phase:` (Phase 0), `Next:` (exact first research/probe step), and `Stop When:` (Phase 0 Go/No-Go exit condition).
    - Leave `Locked Architecture` blank until Phase 0 completes.
 4. **Install `pack.sh`, `run.sh` & `.gitignore`:**
    - Copy `pack.sh` and `run.sh` (`chmod +x pack.sh run.sh`).

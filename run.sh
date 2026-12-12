@@ -24,12 +24,16 @@ START_TS="$(date +%s)"
 TICKER_PID=""
 
 (
+  spid=""
+  trap 'kill "${spid:-}" 2>/dev/null || true; exit 0' TERM INT
   while true; do
-    sleep 20
+    sleep 20 &
+    spid=$!
+    wait "$spid" || break
     ELAPSED=$(( $(date +%s) - START_TS ))
     printf '[%s] still running: %s (%ds elapsed)...\n' "$(date +%H:%M:%S)" "${RUN_NAME}" "${ELAPSED}" >&3
   done
-) &
+) </dev/null &
 TICKER_PID=$!
 
 finish() {

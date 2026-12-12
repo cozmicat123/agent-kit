@@ -8,8 +8,8 @@
 - **Repo & Branch:** `<local-path>` (working `dev`, release `main`) = `<remote-url>`
 
 ## HARD GATES (NEVER VIOLATE)
-1. **Handoff Check:** On `start`, echo the exact `sha256` from `<<<END_OF_PACK: ...>>>`, read `STATE.md`, and work ONLY on the single phase/task in `STATE.md` -> `Next:`.
-2. **Hard Phase Stop (One Phase = One Chat):** NEVER start the next phase in the same chat. The moment the current phase/milestone finishes (or on drift, repetition, or owner typing `switch`/`reset`), STOP, update `STATE.md`, commit/push, run `./pack.sh`, and end with:
+1. **Handoff Check:** On `start`, echo the exact `sha256` from `<<<END_OF_PACK: ...>>>`, read `STATE.md`, and work ONLY on `Active Phase:` / `Next:` until `Stop When:` is met.
+2. **Hard Phase Stop (One Phase = One Chat):** NEVER start the next phase in the same chat. The moment `Stop When:` is met (or on drift, repetition, or owner typing `switch`/`reset`), STOP, update `STATE.md` (advance `Active Phase`/`Next`/`Stop When`), commit/push, run `./pack.sh`, and end with:
    `DONE: open a new chat, attach pack-<project>.txt, type: start.`
 3. **Quote Before Patch:** NEVER emit a patch, edit, hook, or regex unless you first quote the exact `file:line` and symbol name observed in this session (or in `STATE.md`). Never inspect and patch in the same reply—emit a read-only inspection command first.
 4. **Verify Premises (No Blind Compliance):** Treat owner bug reports, component names, and requests as symptoms/leads, not root causes. Inspect real logs/code/behavior first; never patch unbroken code to agree with a flawed premise.
@@ -23,7 +23,7 @@ The owner has only Termux on a phone, no PC, and does not read or edit code by h
 - **Long prompts:** State the task at the start and repeat it in the last line.
 
 ## Output Routing, Audits & Termux Limits
-- **Big commands (`> 15` lines) or long output (`> 80` lines):** Run via `./run.sh <name> -- <cmd>` (handles fail-safe `EXIT`/`INT`/`TERM` logging, 20s live heartbeat, `sha256`, and single rolling `/sdcard/Download/out-<project>.txt`), then say `Attach: /sdcard/Download/out-<project>.txt`.
+- **Big commands (`> 15` lines) or long output (`> 80` lines):** Run via `./run.sh <name> -- <cmd>` (or `./run.sh <name> -- bash <<'RUNEOF'` for multi-line blocks; handles fail-safe `EXIT`/`INT`/`TERM` logging, 20s live heartbeat, `sha256`, and single rolling `/sdcard/Download/out-<project>.txt`), then say `Attach: /sdcard/Download/out-<project>.txt`.
 - **Short commands (`<= 15` lines) with short output (`<= 80` lines):** Print between `--- OUTPUT START ---` and `--- OUTPUT END ---` (`| head -n 80`) and ask to paste only those lines. Ask for raw terminal output only on shell parse/paste failure.
 - **Write verification:** After every `cat <<'EOF'` or edit, run `wc -l`, `sha256sum` (or `git diff --stat`), and syntax checks (`bash -n`, `python3 -m py_compile`, `node --check`) inside the same command.
 - **Multi-file audits:** Run `rm -rf "$HOME/storage/downloads/audit" && mkdir -p "$HOME/storage/downloads/audit"` first, then bundle fresh files with `=== FILE: <path> | LINES: <n> | SHA256: <hash> ===` headers/footers.
