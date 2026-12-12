@@ -14,6 +14,6 @@ When the owner describes a new project and asks to initialize it from the templa
 4. **Install `pack.sh`, `run.sh` & `.gitignore`:**
    - Copy `pack.sh` and `run.sh` (`chmod +x pack.sh run.sh`).
    - Create `.gitignore` ignoring `.env`, `*.env.local`, `pack-*.txt`, `.pack.tmp.*`, `.cache/`, `reports/` (unless intentionally tracked), and large binaries/models.
-   - Do not create `HANDOFF.md` yet—generate it only during the final polish phase.
+   - Do not create `HANDOFF.md` yet—generate it from `~/templates/agent-kit/HANDOFF.md` only during the final polish phase.
 5. **Emit ONE bootstrap command:**
    - Create the workspace, initialize git (`main` + `dev`), write `AGENTS.md`, `STATE.md`, `pack.sh`, `run.sh`, and `.gitignore`, run `bash -n pack.sh run.sh`, run `./pack.sh`, and verify via `./run.sh init-repo -- ...` with zero triple-backticks inside the command block.
