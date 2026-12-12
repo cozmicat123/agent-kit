@@ -29,7 +29,7 @@ trap 'rm -f "${TMP_FILE}"' EXIT
   done
   cat <<'GATE'
 === BOOTSTRAP SESSION LOCK (ENFORCE STRICTLY) ===
-1. Your ONLY job in this chat is repo bootstrap per NEW-REPO-CHECKLIST.md.
+1. Your ONLY job in this chat is neutral repo bootstrap per NEW-REPO-CHECKLIST.md—always leave technical, stack, and architectural decisions for Phase 0.
 2. NEVER run Phase 0 research, clones, probes, or audits in this chat, NEVER glue Phase 0 onto a bootstrap finish command, and NEVER offer to continue here.
 3. Once bootstrap & remote push pass (FINAL_EXIT_CODE=0) and ./pack.sh succeeds, STOP immediately and output: DONE: open a new chat, attach pack-<project>.txt, type: start.
 === END BOOTSTRAP SESSION LOCK ===

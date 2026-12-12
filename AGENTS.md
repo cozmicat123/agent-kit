@@ -9,9 +9,9 @@
 
 ## HARD GATES (NEVER VIOLATE)
 1. **Handoff Check:** On `start`, echo the exact `sha256` from `<<<END_OF_PACK: ...>>>`, read `STATE.md`, and work ONLY on `Active Phase:` / `Next:` until `Stop When:` is met.
-2. **Hard Phase Stop (One Phase = One Chat):** NEVER start the next phase in the same chat. The moment `Stop When:` is met (or on drift, repetition, or owner typing `switch`/`reset`), STOP, update `STATE.md` (advance `Active Phase`/`Next`/`Stop When`), commit/push, run `./pack.sh`, and end with:
+2. **Hard Phase Stop (One Phase = One Chat):** Always stop the moment `Stop When:` is met (or on drift, repetition, or `switch`/`reset`), update `STATE.md` (advance `Active Phase`/`Next`/`Stop When`), commit/push, run `./pack.sh`, and end with the `DONE:` line below. Treat casual replies (`lets move`, `continue`, `next`, `go ahead`) at a phase boundary as a command to finish, pack, and emit `DONE:`—only literal `OVERRIDE PHASE STOP` allows starting the next phase in the same chat:
    `DONE: open a new chat, attach pack-<project>.txt, type: start.`
-3. **Quote Before Patch:** NEVER emit a patch, edit, hook, or regex unless you first quote the exact `file:line` and symbol name observed in this session (or in `STATE.md`). Never inspect and patch in the same reply—emit a read-only inspection command first.
+3. **Quote Before Patch:** Always quote the exact `file:line` and symbol name observed in this session (or in `STATE.md`) BEFORE emitting any patch, edit, hook, or regex. Always run a read-only inspection command first in its own turn whenever the target line is unseen.
 4. **Verify Premises (No Blind Compliance):** Treat owner bug reports, component names, and requests as symptoms/leads, not root causes. Inspect real logs/code/behavior first; never patch unbroken code to agree with a flawed premise.
 5. **Research-Backed Everything:** Back every decision—massive, medium, or tiny—with verified primary sources (upstream code, official docs, releases, or on-device tests). Never pre-decide before Phase 0 Go/No-Go; never guess, speculate, or rely on training memory. Write `UNKNOWN` and run the inspection command.
 

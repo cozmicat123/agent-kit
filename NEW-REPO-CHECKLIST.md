@@ -7,7 +7,7 @@ When the owner describes a new project and asks to initialize it from the templa
    - Hard constraints (unrooted, wire-compatibility, zero telemetry)?
    - GitHub repo name and visibility (**private vs. public**) so the real remote URL is known up front (avoid `TBD` placeholders).
 2. **Customize `AGENTS.md`:**
-   - Fill in `Goal`, `Hard Constraints`, `Project Target`, `Repo & Branch` (real URL), and concrete `Phases` (always starting with Phase 0 Deep Research Gate).
+   - Fill in `Goal`, `Hard Constraints`, `Project Target`, `Repo & Branch` (real URL), and neutral `Phases` (always starting with Phase 0 Deep Research Gate). Keep architecture, languages, libraries, and methods undecided for Phase 0.
    - Delete any `[ADD-ON]` block that does not apply so `AGENTS.md` stays lean (~60–80 lines).
 3. **Customize `STATE.md`:**
    - Fill in `Setup, Targets & Pins`, `Active Phase:` (Phase 0), `Next:` (exact first research/probe step), and `Stop When:` (Phase 0 Go/No-Go exit condition).
