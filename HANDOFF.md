@@ -1,6 +1,6 @@
 # HANDOFF: Maintaining <Project Name>
 
-Maintainer-facing runbook. `AGENTS.md` holds AI rules; `STATE.md` holds active working memory; `README.md` is the public overview.
+Maintainer-facing runbook. `AGENTS.md` holds AI rules; `STATE.md` holds active working memory; `KNOWLEDGE.md` holds cold verified reference; `README.md` is the public overview.
 
 ## What This Is & Tested Status
 - **Purpose:** <1–2 sentences + compatibility targets>

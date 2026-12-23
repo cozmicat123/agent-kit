@@ -1,6 +1,7 @@
 .env
 *.env.local
 pack-*.txt
+out-*.txt
 agent-kit-starter.txt
 .pack.tmp.*
 .starter.tmp.*

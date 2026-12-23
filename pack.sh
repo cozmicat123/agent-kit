@@ -14,9 +14,29 @@ for f in AGENTS.md STATE.md; do
   fi
 done
 
+AGENTS_LINES="$(wc -l < "${ROOT}/AGENTS.md" | tr -d ' ')"
+AGENTS_WORDS="$(wc -w < "${ROOT}/AGENTS.md" | tr -d ' ')"
+if [ "${AGENTS_LINES}" -gt 40 ] || [ "${AGENTS_WORDS}" -gt 800 ]; then
+  echo "WARN: AGENTS.md is ${AGENTS_LINES} lines / ${AGENTS_WORDS} words (target <= 40L / <= 800W); prune before next phase." >&2
+fi
+
 STATE_LINES="$(wc -l < "${ROOT}/STATE.md" | tr -d ' ')"
 if [ "${STATE_LINES}" -gt 100 ]; then
   echo "WARN: STATE.md is ${STATE_LINES} lines (target <= 80-100); compact before next phase." >&2
+fi
+
+if [ -f "${ROOT}/KNOWLEDGE.md" ]; then
+  KNOWLEDGE_LINES="$(wc -l < "${ROOT}/KNOWLEDGE.md" | tr -d ' ')"
+  if [ "${KNOWLEDGE_LINES}" -gt 200 ]; then
+    echo "WARN: KNOWLEDGE.md is ${KNOWLEDGE_LINES} lines (target <= 200); prune or split into docs/*.md." >&2
+  fi
+fi
+
+if command -v git >/dev/null 2>&1 && git -C "${ROOT}" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  DIRTY_DOCS="$(git -C "${ROOT}" status --porcelain -- AGENTS.md STATE.md 2>/dev/null || true)"
+  if [ -n "${DIRTY_DOCS}" ]; then
+    echo "WARN: uncommitted changes in AGENTS.md/STATE.md — commit before final handoff." >&2
+  fi
 fi
 
 TMP_FILE="${ROOT}/.pack.tmp.$$"
@@ -33,11 +53,11 @@ trap 'rm -f "${TMP_FILE}"' EXIT
     printf '\n=== END FILE: %s (LINES: %s) ===\n\n' "${f}" "${LINES}"
   done
   cat <<'GATE'
-=== ACTIVE SESSION LOCK (ENFORCE STRICTLY) ===
-1. Always echo the exact sha256 from END_OF_PACK on "start".
-2. Always quote the exact verified file:line and symbol BEFORE any edit, patch, hook, or regex (run a read-only inspect turn first if unseen).
-3. Always stop when STATE.md "Stop When" is met: commit, update STATE.md, run ./pack.sh, and output DONE. Always treat casual replies ("lets move", "continue", "next", "go ahead") at a phase boundary as finishing/packing the current phase unless the owner writes literal "OVERRIDE PHASE STOP".
-=== END ACTIVE SESSION LOCK ===
+=== SESSION RECENCY LOCK ===
+1. On "start", echo the exact sha256 from END_OF_PACK.
+2. Quote verified state/file:line before acting; trust live reality over stale docs; change working files/configs only with a concrete failure witness (`NO VERIFIED DEFECTS` is valid); keep changes strictly scoped and never weaken existing checks.
+3. Stop when STATE.md "Stop When" is met: record decisions in STATE.md (and KNOWLEDGE.md if used), commit/push if git-backed, run ./pack.sh, and output DONE (treat casual replies at a boundary as packing unless literal "OVERRIDE PHASE STOP").
+=== END SESSION RECENCY LOCK ===
 GATE
 } > "${TMP_FILE}"
 
