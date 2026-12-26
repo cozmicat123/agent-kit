@@ -7,7 +7,7 @@ Bootstrap rule: Select the single profile matching the project's primary work (o
 - **Patch over fork:** Keep vendored/upstream files clean; isolate edits into minimal patches or shims tied to an upstream pin and verification check.
 - **Blast-radius check:** Inspect direct callers, build scripts, and CI workflows before changing shared symbols, interfaces, paths, or dependencies.
 - **Build & runtime parity:** Confirm both build/CI and live target execution pass without silent fallback.
-- **Reversible VCS:** Use small commits on a working branch; merge to release only after automated checks and live target verification pass.
+- **Reversible VCS:** Work in small, scoped commits following the repo's branch model; release or merge to the stable branch only after automated checks and live target verification pass.
 
 ## Profile B: Research, Audit & Benchmarking
 - **Controlled variables:** Change one variable at a time under locked baseline conditions; log exact versions, flags, environment, and commands for reproducibility.

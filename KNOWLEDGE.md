@@ -1,7 +1,7 @@
 # KNOWLEDGE.md — Verified Ground Truth & System Index
 # Cold reference excluded from pack-<project>.txt; load only when needed.
 # Reuse VERIFIED (pin: <id>) entries unless the pin changed or live output conflicts.
-# Update only when pinned facts, boundaries, build steps, or subsystem paths change.
+# Organize by current state/subsystem (never append chronological phase logs); replace superseded facts in place when pinned facts, boundaries, build steps, or paths change.
 
 Last Verified: YYYY-MM-DD | Head/Pin: `<commit-or-version>`
 
