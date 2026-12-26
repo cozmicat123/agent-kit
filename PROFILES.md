@@ -1,0 +1,22 @@
+# PROFILES.md (Bootstrap-Only — Copy ONLY the Matching Block Into Project AGENTS.md)
+
+Bootstrap rule: Select the single profile matching the project's primary work (or merge only non-overlapping bullets from a second profile if genuinely hybrid). Never copy unused profiles into the project.
+
+## Profile A: Code & Upstream Integration
+- **Upstream first:** Reuse proven human-written upstream code, libraries, or tools verbatim; keep custom code to thin glue and never rewrite solved upstream logic or hand-roll crypto/security primitives.
+- **Patch over fork:** Keep vendored/upstream files clean; isolate edits into minimal patches or shims tied to an upstream pin and verification check.
+- **Blast-radius check:** Inspect direct callers, build scripts, and CI workflows before changing shared symbols, interfaces, paths, or dependencies.
+- **Build & runtime parity:** Confirm both build/CI and live target execution pass without silent fallback.
+- **Reversible VCS:** Use small commits on a working branch; merge to release only after automated checks and live target verification pass.
+
+## Profile B: Research, Audit & Benchmarking
+- **Controlled variables:** Change one variable at a time under locked baseline conditions; log exact versions, flags, environment, and commands for reproducibility.
+- **Steady-state evidence:** Prefer realistic sustained workloads over short synthetic runs; record variance, failures, and resource/thermal limits where applicable.
+- **Primary-source triangulation:** Verify claims against upstream source, real binaries, or live measurements—never secondary summaries or READMEs.
+- **Strict verdicts:** Separate raw data from conclusions, disqualify strictly on evidence, and mark untested claims `UNKNOWN`.
+
+## Profile C: System, Device & Infrastructure Ops
+- **Backup & rollback gate:** Verify a working backup and state the exact rollback procedure before modifying system state, boot paths, partitions, or persistent services.
+- **Target-capability filter:** Reject steps requiring privileges, frameworks, kernel features, or ABIs absent on the target before attempting them.
+- **Minimal reversible footprint:** Prefer reversible, low-overhead config changes over permanent mutations; verify persistence and failure behavior across restarts.
+- **Live confirmation:** Verify changes took effect on the live target rather than trusting exit codes or docs.

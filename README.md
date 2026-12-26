@@ -1,5 +1,7 @@
 # agent-kit
 
-Universal phone-only Termux agent template kit (`AGENTS.md`, `STATE.md`, `KNOWLEDGE.md`, `HANDOFF.md`, `pack.sh`, `run.sh`, `export-starter.sh`, `NEW-REPO-CHECKLIST.md`) for any technical project (software, servers, device modding, or research), with two-tier memory, budget guards, and auto-chunking output capture.
+Lean phone-only Termux agent template kit with two-tier memory (`AGENTS.md` + `STATE.md` packed on `start`; `KNOWLEDGE.md` + `docs/*.md` on demand), modular project profiles (`PROFILES.md`), optional task playbooks (`playbooks/bugfix.md`, `audit.md`, `sync.md`), and auto-chunking output capture (`run.sh`).
 
-To start a new project: run `./export-starter.sh` (creates `/sdcard/Download/agent-kit-starter.txt`), open a fresh chat, attach `agent-kit-starter.txt`, describe your goal in plain English, and tell the AI to initialize the project following `NEW-REPO-CHECKLIST.md`.
+- **Start a new project:** Run `./export-starter.sh` (writes `/sdcard/Download/agent-kit-starter.txt`), open a fresh chat, attach `agent-kit-starter.txt`, describe your goal, and instruct the AI to initialize per `NEW-REPO-CHECKLIST.md`.
+- **Pack a normal chat:** Run `./pack.sh` (strictly 2-MD: `AGENTS.md` + `STATE.md`).
+- **Pack a focused maintenance chat:** Run `./pack.sh -m bugfix`, `./pack.sh -m audit`, or `./pack.sh -m sync`.

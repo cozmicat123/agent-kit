@@ -1,12 +1,24 @@
-# KNOWLEDGE.md — Verified Reference ("ROM")
-# Dated index of verified findings; always re-verify live files, devices, configs, or
-# upstream sources before acting. Excluded from pack-<project>.txt; read on demand.
-# At parent-phase boundaries, merge subphase notes and replace superseded facts.
+# KNOWLEDGE.md — Verified Ground Truth & System Index
+# Cold reference excluded from pack-<project>.txt; load only when needed.
+# Reuse VERIFIED (pin: <id>) entries unless the pin changed or live output conflicts.
+# Update only when pinned facts, boundaries, build steps, or subsystem paths change.
 
-Last Updated: YYYY-MM-DD (Phase 0)
+Last Verified: YYYY-MM-DD | Head/Pin: `<commit-or-version>`
 
-## 1. Target & Environment Baseline (Verified YYYY-MM-DD)
-- <Verified hardware, OS/firmware, network, or toolchain ground truth>
+## 1. Global Ground Truth (`VERIFIED`)
+- **Target / Environment (`pin: <id>`):** <exact hardware, OS, ABI, runtime, or toolchain facts>
+- **Build & Verification Pipeline (`pin: <id>`):** <exact build script/CI workflow order, required flags, and real test/verifier commands>
 
-## 2. Primary-Source Research & Benchmarks (Verified YYYY-MM-DD)
-- <Verified findings with exact paths, commands, versions, or URLs>
+## 2. Subsystem Map & Cold Docs Index
+<!-- Omit docs/<area>.md column on small repos; split into docs/<area>.md once a repo has 2+ subsystems or this file exceeds ~180 lines. -->
+| Subsystem | Paths | Responsibility | Deep Doc |
+| --- | --- | --- | --- |
+| `<name>` | `<dir/files>` | <1-line technical role> | `docs/<name>.md` |
+
+## 3. Cross-Subsystem Boundaries & Blast Radius
+| Boundary / Shared Contract | Producer | Consumers / Coupled Build Files | Breakage Symptom |
+| --- | --- | --- | --- |
+| `<ABI / symbol / config / file format>` | `<path>` | `<paths + CI/build file>` | `<exact failure if out of sync>` |
+
+## 4. Upstream & Primary-Source Benchmarks (`VERIFIED`)
+- `<Finding>` (`pin: <repo@sha / official-url / live-test>`, YYYY-MM-DD)

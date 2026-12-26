@@ -1,32 +1,30 @@
 # STATE.md — <Project Name>
-Active Phase: Phase 0 — Research & Feasibility Gate (stop before Phase 1)
+Active Phase: Phase 0 — Research & Feasibility Gate (keep architecture/tools undecided; stop before Phase 1)
 Next: <Single concrete first probe/research step to run on "start">
 Stop When: <Exact exit condition triggering STATE.md update, ./pack.sh, and DONE handoff>
 
-## Setup, Target & Pins
+## Workspace, Target & Pins
 - **Workspace:** `<local-path>` (`<remote-url + branch OR local-only>`)
-- **Pack output:** `/sdcard/Download/pack-<project>.txt` (via `./pack.sh`; excludes `KNOWLEDGE.md`)
-- **KNOWLEDGE.md Index (read on demand):** `<none yet — add §1..§N if deep specs outgrow STATE.md>`
-- **Host:** OnePlus 12 (`CPH2573`), unrooted YAAP, Termux-only, no PC.
-- **Target:** <exact device(s), OS/firmware, server, or platform>
-- **External Pins / Backups:** `<tool/repo/image @ version or sha256; backup locations if applicable>`
+- **Target:** <exact target device(s), OS/firmware, server, or platform>
+- **External Pins / Backups:** `<upstream/tool/image @ commit-or-version + sha256; backup path if any>`
+- **Cold Docs Index (read on demand; excluded from pack):** `<none yet — list KNOWLEDGE.md §1..§N and docs/<area>.md as created>`
 
 ## Locked Plan & Invariants
-- <Filled only after Phase 0 Go verdict; cite primary source or live probe for every locked choice>
+- <Filled only after Phase 0 Go verdict; tag each item VERIFIED (pin: <id>)>
 
-## Key Paths & Assets
-- `<path / endpoint / partition>`: <1-line role>
+## Active Working Set
+- `<path / endpoint / subsystem>`: <1-line role>
 
 ## Decisions & Dead Ends (do not retry failed paths)
-| Decision | Why (with evidence) | Dead Ends Ruled Out |
+| Decision | Evidence (`VERIFIED (pin: ...)`) | Dead Ends Ruled Out |
 | --- | --- | --- |
-| <Choice> | <Verified reason + cite> | <What failed on target/source & why> |
+| <Choice> | <Primary source or live test> | <What failed & exact reason> |
 
-## Active Findings / Open Items (VERIFIED vs. HYPOTHESIS)
-- <Tag temporary subphase flags one-off; merge verified findings into KNOWLEDGE.md at parent-phase close>
+## Open Items (`HYPOTHESIS` / Unverified)
+- <Unproven leads, pending probes, or untested paths>
 
 ## Milestones & Log
 - [ ] Phase 0: Research & Feasibility Gate (Go/No-Go)
 - [ ] Phase 1: <Next milestone>
-- [ ] Final Phase: Verification, Audit & Wrap-up
+- [ ] Final Phase: Verification & Wrap-up
 - YYYY-MM-DD: Workspace initialized.
