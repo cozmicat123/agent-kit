@@ -31,7 +31,7 @@ trap 'rm -f "${TMP_FILE}"' EXIT
   done
   cat <<'GATE'
 === BOOTSTRAP RECENCY LOCK ===
-1. Your only job in this chat is neutral project bootstrap per NEW-REPO-CHECKLIST.md—select only the matching profile from PROFILES.md and leave methods, tools, and architecture undecided for Phase 0.
+1. Your only job in this chat is neutral project bootstrap per NEW-REPO-CHECKLIST.md—paste only matching bullets from PROFILES.md under ## Domain Rules, omit chat-only trivia, and leave methods, tools, and architecture undecided for Phase 0.
 2. Do not run Phase 0 research, probes, clones, or audits in this chat, do not append Phase 0 onto a bootstrap fix command, and do not offer to continue here.
 3. Once bootstrap succeeds (FINAL_EXIT_CODE=0) and ./pack.sh finishes, stop immediately and output: DONE: open a new chat, attach pack-<project>.txt, type: start.
 === END BOOTSTRAP RECENCY LOCK ===

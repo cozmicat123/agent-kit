@@ -7,9 +7,9 @@ When the owner describes a new project and asks to initialize it from the templa
    - Non-negotiable hard limits.
    - Workspace setup: local-only folder or git repo (if GitHub: repo name, visibility, and branch model so the real remote URL is known up front).
 2. **Customize `AGENTS.md`:**
-   - Fill in `Goal`, `Hard limits`, `Target`, and `Workspace` (keep `Host` unchanged unless the owner specifies a different machine).
-   - Insert only the single matching profile from `PROFILES.md` (or only non-overlapping bullets for a genuine hybrid) where indicated; remove the bootstrap comment and omit all unused profiles.
-   - Leave methods, tools, and architecture undecided for Phase 0; keep `AGENTS.md` `<= 700` words.
+   - Fill in `Goal`, `Hard limits`, `Target`, and `Workspace` (keep `Dev machine` unchanged unless the owner specifies a different machine).
+   - Paste only matching bullets from `PROFILES.md` under `## Domain Rules` (drop `Profile A/B/C` labels, merge non-overlapping bullets if multi-domain, omit unused profiles, and delete the bootstrap comment).
+   - Write strictly for a zero-context fresh chat: include only active project facts and constraints (omit chat-only remarks, nicknames, and unrelated excluded devices). Leave methods, tools, and architecture undecided for Phase 0; keep `AGENTS.md` `<= 700` words.
 3. **Customize `STATE.md`:**
    - Fill in `Workspace, Target & Pins`, `Active Phase:` (Phase 0), `Next:` (exact first research/probe step), `Stop When:` (Phase 0 Go/No-Go exit condition), and neutral `Milestones`.
    - Leave `Locked Plan & Invariants` blank until Phase 0 completes.

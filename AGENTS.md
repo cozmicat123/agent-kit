@@ -4,7 +4,7 @@
 - **Goal:** <1-2 sentences: exact outcome and scope>
 - **Hard limits:** <non-negotiable constraints>
 - **Target:** <exact target device, system, platform, or subject>
-- **Host:** OnePlus 12 (`CPH2573`), unrooted YAAP, Termux-only, no PC.
+- **Dev machine:** OnePlus 12 (`CPH2573`), unrooted YAAP, Termux-only, no PC.
 - **Workspace:** `<local-path>` (`<remote-url + branch OR local-only>`)
 
 ## Operating Rules
@@ -27,4 +27,4 @@
 - **Termux limits:** Use `$TMPDIR`/`.cache/` (not `/tmp`), `ln -s` (not hardlinks), and stdlib `python3`. Avoid SIGPIPE pipes (`| head`, `| grep -q`) under `pipefail`.
 - **Major decisions:** Explain Go/No-Go, irreversible actions, or major trade-offs in plain English with a researched recommendation before acting.
 
-<!-- Bootstrap: insert only the matching profile from PROFILES.md here (if any), then delete this comment. -->
+<!-- Bootstrap: paste only matching bullets from PROFILES.md under ## Domain Rules (if any), then delete this comment. -->

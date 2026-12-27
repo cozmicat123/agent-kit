@@ -1,6 +1,6 @@
-# PROFILES.md (Bootstrap-Only — Copy ONLY the Matching Block Into Project AGENTS.md)
+# PROFILES.md (Bootstrap-Only — Paste ONLY Matching Bullets Under ## Domain Rules in AGENTS.md)
 
-Bootstrap rule: Select the single profile matching the project's primary work (or merge only non-overlapping bullets from a second profile if genuinely hybrid). Never copy unused profiles into the project.
+Bootstrap rule: Paste only matching bullets into project AGENTS.md under `## Domain Rules` (drop `Profile A/B/C` labels and omit unused profiles). Merge non-overlapping bullets whenever the goal genuinely spans multiple profiles.
 
 ## Profile A: Code & Upstream Integration
 - **Upstream first:** Reuse proven human-written upstream code, libraries, or tools verbatim; keep custom code to thin glue and never rewrite solved upstream logic or hand-roll crypto/security primitives.
